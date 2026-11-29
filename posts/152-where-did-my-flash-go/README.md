@@ -8,6 +8,9 @@ Compiler Explorer demo.
 
 lvgl26 is written by Filip Sajdak, who runs wro.cpp.
 
+The before and after numbers of lvgl26 that the posts quote, with the builds that produced them, are in
+[RESULTS.md](RESULTS.md) (rows 1 to 6).
+
 | path | what it is |
 |---|---|
 | `examples/where_flash_goes.cpp` | The demo: three sources of size in one object file, and how nm, readelf and strings name them. |
@@ -17,6 +20,7 @@ lvgl26 is written by Filip Sajdak, who runs wro.cpp.
 | `tools/sizegate.py` | Fails when flash or RAM grows past a budget in bytes, and optionally when the gap to a reference program grows. |
 | `sample/` | A bare-metal firmware in two versions, `before` and `after`, with every tool input committed. |
 | `tests/test_tools.py` | Runs the four scripts on `sample/` and checks what they report. |
+| `RESULTS.md` | lvgl26 before and after the size fixes, against the same screen in C: the numbers the posts cite. |
 
 The scripts need Python 3 (tested with 3.15) and nothing else. They read text that binutils prints, so they work for any target
 whose `objdump` and `nm` you have. The tests need no ARM toolchain:
@@ -113,7 +117,7 @@ estimate answers "what does only `apply` keep alive", not "what will my change r
 ## The same scripts on lvgl26
 
 These runs read the builds that the post measures (lvgl26 at `03496b8` before and `3a23a478` after, arm-none-eabi GCC
-16.2.0, preset `arm-m4`, LVGL v9.6.0). The builds are local and not in this repository. I ran the scripts on 2026-11-29.
+16.2.0, preset `arm-m4`, LVGL v9.6.0). [RESULTS.md](RESULTS.md) describes those builds. The builds are local and not in this repository. I ran the scripts on 2026-11-29.
 
 `mapagg.py` on the link maps of the shipped slice, before and after (first rows):
 
