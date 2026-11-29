@@ -1,0 +1,109 @@
+Archive member included to satisfy reference by file (symbol)
+
+build/libwidget.a(widget.o)   build/after.o (sample::set_value(sample::widget&, int))
+
+Merging object attributes
+
+
+Discarded input sections
+
+ .text          0x00000000        0x0 build/reset.o
+ .data          0x00000000        0x0 build/reset.o
+ .bss           0x00000000        0x0 build/reset.o
+ .text          0x00000000        0x0 build/after.o
+ .data          0x00000000        0x0 build/after.o
+ .bss           0x00000000        0x0 build/after.o
+ .text          0x00000000        0x0 build/libwidget.a(widget.o)
+ .data          0x00000000        0x0 build/libwidget.a(widget.o)
+ .bss           0x00000000        0x0 build/libwidget.a(widget.o)
+ .text._ZN6sample9set_rangeERNS_6widgetEii
+                0x00000000       0x24 build/libwidget.a(widget.o)
+ .text._ZN6sample8set_sizeERNS_6widgetEii
+                0x00000000        0xe build/libwidget.a(widget.o)
+ .text._ZN6sample9set_colorERNS_6widgetEj
+                0x00000000        0x8 build/libwidget.a(widget.o)
+ .text._ZN6sample12set_rotationERNS_6widgetEi
+                0x00000000       0x16 build/libwidget.a(widget.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x00000000         0x00040000         xr
+RAM              0x20000000         0x00010000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/reset.o
+LOAD build/after.o
+LOAD build/libwidget.a
+
+.text           0x00000000       0x7e
+ *(.text .text.*)
+ .text.reset    0x00000000       0x40 build/reset.o
+                0x00000000                reset
+ .text.startup.main
+                0x00000040       0x28 build/after.o
+                0x00000040                main
+ .text._ZN6sample9set_valueERNS_6widgetEi
+                0x00000068       0x12 build/libwidget.a(widget.o)
+                0x00000068                sample::set_value(sample::widget&, int)
+ .text._ZN6sample10set_hiddenERNS_6widgetEb
+                0x0000007a        0x4 build/libwidget.a(widget.o)
+                0x0000007a                sample::set_hidden(sample::widget&, bool)
+ *(.rodata .rodata.*)
+
+.glue_7         0x00000080        0x0
+ .glue_7        0x00000080        0x0 linker stubs
+
+.glue_7t        0x00000080        0x0
+ .glue_7t       0x00000080        0x0 linker stubs
+
+.vfp11_veneer   0x00000080        0x0
+ .vfp11_veneer  0x00000080        0x0 linker stubs
+
+.v4_bx          0x00000080        0x0
+ .v4_bx         0x00000080        0x0 linker stubs
+
+.iplt           0x00000080        0x0
+ .iplt          0x00000080        0x0 build/reset.o
+
+.rel.dyn        0x00000080        0x0
+ .rel.iplt      0x00000080        0x0 build/reset.o
+
+.data           0x20000000       0x24 load address 0x0000007e
+                0x20000000                        data_start = .
+ *(.data .data.*)
+ .data.on_idle  0x20000000        0x4 build/after.o
+                0x20000000                on_idle
+ .data._ZN12_GLOBAL__N_1L4dialE
+                0x20000004       0x20 build/after.o
+                0x20000024                        data_end = .
+                0x0000007e                        data_load = LOADADDR (.data)
+
+.igot.plt       0x20000024        0x0 load address 0x000000a2
+ .igot.plt      0x20000024        0x0 build/reset.o
+
+.bss            0x20000024        0x0 load address 0x000000a2
+                0x20000024                        bss_start = .
+ *(.bss .bss.* COMMON)
+                0x20000024                        bss_end = .
+OUTPUT(build/after.elf elf32-littlearm)
+LOAD linker stubs
+
+.comment        0x00000000       0x12
+ .comment       0x00000000       0x12 build/reset.o
+                                 0x13 (size before relaxing)
+ .comment       0x00000012        0x0 build/after.o
+                                 0x13 (size before relaxing)
+ .comment       0x00000012        0x0 build/libwidget.a(widget.o)
+                                 0x13 (size before relaxing)
+
+.ARM.attributes
+                0x00000000       0x2e
+ .ARM.attributes
+                0x00000000       0x2e build/reset.o
+ .ARM.attributes
+                0x0000002e       0x2e build/after.o
+ .ARM.attributes
+                0x0000005c       0x2e build/libwidget.a(widget.o)

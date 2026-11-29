@@ -1,0 +1,5 @@
+{
+  "warn": 16,
+  "block": 64,
+  "baseline": {"after.elf": {"flash": 162, "ram": 36}}
+}
